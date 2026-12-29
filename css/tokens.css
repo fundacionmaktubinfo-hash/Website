@@ -1,0 +1,51 @@
+/* Sistema de diseño de Fundación Maktub.
+   Tres capas: primitivos (valores), semánticos (propósito) y componentes. */
+:root {
+  /* Primitivos: una sola familia, la tierra de Kakuma, de la arena al barro */
+  --arena-50: #fdf8f1;
+  --arena-100: #f8ecdd;
+  --arena-200: #f3e2cd;
+  --arena-300: #ecd3b7;
+  --ocre-300: #e4c3a0;
+  --ocre-400: #dab28a;
+  --ocre-500: #c08a5f;
+  --barro-700: #8a4526;
+  --barro-800: #6c341b;
+  --tierra-700: #5f4636;
+  --tierra-900: #2f2018;
+  --blanco: #ffffff;
+
+  /* Semánticos */
+  --fondo: var(--arena-50);
+  --texto: var(--tierra-900);
+  --texto-suave: var(--tierra-700);
+  --accion: var(--barro-700);
+  --accion-activa: var(--barro-800);
+  --sobre-accion: var(--blanco);
+  --linea: color-mix(in srgb, var(--tierra-900) 20%, transparent);
+
+  --letra-titulo: "Young Serif", Georgia, serif;
+  --letra-texto: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --t-s: 0.9375rem;
+  --t-m: 1.125rem;
+  --t-l: 1.3125rem;
+  --t-h3: 1.375rem;
+  --t-h2: clamp(1.875rem, 1.3rem + 2.1vw, 2.875rem);
+  --t-h1: clamp(2.375rem, 1.4rem + 2.8vw, 4rem);
+
+  --e-1: 0.5rem;
+  --e-2: 1rem;
+  --e-3: 1.5rem;
+  --e-4: 2.5rem;
+  --e-5: 4rem;
+  --e-seccion: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  --margen: max(1.25rem, 5vw);
+  --ancho: 76rem;
+
+  --suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Componentes */
+  --boton-radio: 999px;
+  --boton-alto: 3.25rem;
+  --bloque-radio: 1.5rem;
+}

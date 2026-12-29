@@ -1,0 +1,13 @@
+{
+  // Sitio y API en un solo Worker de Cloudflare. Ver "Panel y cuentas" en README.md.
+  "name": "fundacion-maktub",
+  "main": "servidor/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "maktub", "database_id": "PENDIENTE", "migrations_dir": "servidor/migraciones" }
+  ],
+  // Cambiar a "si" cuando esté publicada la política de tratamiento de datos.
+  "vars": { "REGISTRO_DONADORES": "no" },
+  "observability": { "enabled": true }
+}

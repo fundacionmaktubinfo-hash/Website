@@ -1,0 +1,13 @@
+{
+  "name": "fundacion-maktub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "base-local": "wrangler d1 migrations apply maktub --local",
+    "base": "wrangler d1 migrations apply maktub --remote",
+    "admin": "node servidor/crear-admin.js",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}

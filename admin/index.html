@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Panel de Fundación Maktub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/estilos.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main class="entrar" id="cargando">
+  <div class="tarjeta">
+    <p id="error" role="alert"></p>
+    <a href="../cuenta/">Entrar</a>
+    <a href="../">Volver a la página</a>
+  </div>
+</main>
+
+<div class="panel" id="panel" hidden>
+  <header class="barra">
+    <strong>Panel de la página</strong>
+    <span class="yo" id="yo"></span>
+    <a class="enlace" href="../cuenta/?perfil">Mi cuenta</a>
+    <button class="enlace" id="salir" type="button">Salir</button>
+  </header>
+  <div class="pestanas" role="group" aria-label="Qué ver">
+    <button type="button" data-ver="editar" aria-pressed="true">Editar</button>
+    <button type="button" data-ver="previa" aria-pressed="false">Vista previa</button>
+    <button type="button" id="ver-galeria" data-ver="galeria" aria-pressed="false">Galería</button>
+    <button type="button" id="ver-personas" data-ver="personas" aria-pressed="false" hidden>Personas</button>
+  </div>
+  <main class="editor">
+    <h1>Textos y fotos</h1>
+    <p>Los cambios se ven en la vista previa mientras escribes. El público los ve cuando los publicas.</p>
+    <div id="campos"></div>
+  </main>
+  <iframe class="previa" id="previa" title="Vista previa de la página"></iframe>
+  <section class="personas zona-galeria" aria-labelledby="t-galeria">
+    <h1 id="t-galeria">Galería</h1>
+    <p>Aquí las fotos se publican al subirlas. Puedes agruparlas por proyecto.</p>
+    <form id="subir">
+      <h2>Subir fotos</h2>
+      <label for="g-proyecto">Proyecto</label>
+      <select id="g-proyecto"></select>
+      <label for="g-archivos">Fotos</label>
+      <input id="g-archivos" type="file" accept="image/*" multiple aria-describedby="g-ayuda">
+      <p class="ayuda" id="g-ayuda">Puedes escoger hasta 20 a la vez.</p>
+      <ul class="cola" id="g-cola"></ul>
+      <div id="g-final" hidden>
+        <label class="permiso"><input id="g-permiso" type="checkbox">Tengo autorización para publicar estas fotos. Las personas que aparecen dieron su consentimiento; si son menores, lo dio su familia o tutor.</label>
+        <button class="boton" type="submit">Publicar fotos</button>
+      </div>
+      <p id="g-aviso" role="status"></p>
+    </form>
+    <p class="falla" id="g-falla" role="alert" hidden></p>
+    <h2>Proyectos</h2>
+    <form class="en-linea" id="g-nuevo">
+      <label for="g-nombre">Proyecto nuevo</label>
+      <input id="g-nombre" maxlength="100" autocomplete="off" required>
+      <label for="g-descripcion">Descripción (opcional)</label>
+      <input id="g-descripcion" maxlength="500" autocomplete="off">
+      <button class="boton" type="submit">Crear proyecto</button>
+    </form>
+    <ul class="lista" id="g-proyectos"></ul>
+    <h2>Fotos publicadas</h2>
+    <ul class="lista" id="g-fotos"></ul>
+  </section>
+  <section class="personas zona-personas" aria-labelledby="t-personas">
+    <h1 id="t-personas">Personas con cuenta</h1>
+    <ul class="roles">
+      <li><strong>Administrador:</strong> maneja las cuentas y edita la página.</li>
+      <li><strong>Staff:</strong> edita textos, fotos y la galería.</li>
+      <li><strong>Donador:</strong> solo ve su propia cuenta.</li>
+    </ul>
+    <form id="invitar">
+      <h2>Agregar una persona</h2>
+      <label for="i-nombre">Nombre</label>
+      <input id="i-nombre" maxlength="100" autocomplete="off" required>
+      <label for="i-correo">Correo</label>
+      <input id="i-correo" type="email" autocomplete="off" required>
+      <label for="i-rol">Rol</label>
+      <select id="i-rol"><option value="staff">Staff</option><option value="admin">Administrador</option><option value="donador">Donador</option></select>
+      <button class="boton" type="submit">Crear cuenta</button>
+    </form>
+    <div class="nuevo-enlace" id="nuevo-enlace" role="status"></div>
+    <p class="falla" id="falla-personas" role="alert" hidden></p>
+    <ul class="lista" id="personas"></ul>
+  </section>
+  <footer class="guardar">
+    <p id="aviso" role="status">Sin cambios por publicar.</p>
+    <button class="boton" id="publicar" type="button" disabled>Publicar cambios</button>
+  </footer>
+</div>
+
+<script type="module" src="panel.js"></script>
+</body>
+</html>
