@@ -27,6 +27,7 @@
       <a href="#valores">Valores</a>
       <a href="#que-hacemos">Qué hacemos</a>
       <a href="#proyecto">Proyecto</a>
+      <a href="#galeria">Galería</a>
       <a href="#transparencia">Transparencia</a>
       <a class="boton" href="#ayudar">Quiero ayudar</a>
     </nav>
@@ -37,11 +38,11 @@
   <section class="portada" id="inicio" tabindex="-1">
     <div class="contenido">
       <div class="texto">
-        <h1>Una historia donde cabemos todas las personas</h1>
-        <p class="entrada">Desde Cali promovemos la inclusión, la autonomía y el liderazgo de las personas con discapacidad, junto a sus familias y a quienes las cuidan.</p>
+        <h1 data-texto="portada_titulo_1">Una historia donde cabemos todas las personas</h1>
+        <p class="entrada" data-texto="portada_texto_1">Desde Cali promovemos la inclusión, la autonomía y el liderazgo de las personas con discapacidad, junto a sus familias y a quienes las cuidan.</p>
         <div class="acciones">
-          <a class="boton" href="#ayudar">Quiero ayudar</a>
-          <a class="boton claro" href="#quienes-somos">Conocer la fundación</a>
+          <a class="boton" href="#ayudar" data-texto="portada_boton_1">Quiero ayudar</a>
+          <a class="boton claro" href="#quienes-somos" data-texto="portada_boton_2">Conocer la fundación</a>
         </div>
       </div>
     </div>
@@ -54,19 +55,19 @@
     <div class="contenido">
       <div class="palabra">
         <span lang="ar" dir="rtl">مكتوب</span>
-        <p>Maktub, «está escrito» en árabe</p>
+        <p data-texto="origen_texto_1">Maktub, «está escrito» en árabe</p>
       </div>
       <div class="pila">
-        <h2>Nacimos del corazón, con ánimo de ayudar</h2>
-        <p class="entrada">Creemos que la dignidad de cada persona ya está escrita. Lo que falta es quitar las barreras que le impiden vivirla.</p>
-        <p>Trabajamos por el desarrollo social y los derechos humanos. Ponemos especial atención en niñas, niños, jóvenes y mujeres, en personas refugiadas, migrantes o desplazadas, y en las comunidades que las acogen.</p>
+        <h2 data-texto="origen_titulo_1">Nacimos del corazón, con ánimo de ayudar</h2>
+        <p class="entrada" data-texto="origen_texto_2">Creemos que la dignidad de cada persona ya está escrita. Lo que falta es quitar las barreras que le impiden vivirla.</p>
+        <p data-texto="origen_texto_3">Trabajamos por el desarrollo social y los derechos humanos. Ponemos especial atención en niñas, niños, jóvenes y mujeres, en personas refugiadas, migrantes o desplazadas, y en las comunidades que las acogen.</p>
       </div>
       <div class="fundadora">
-        <img class="retrato" src="assets/fotos/maria-camila.jpg" width="600" height="800" loading="lazy" alt="Maria Camila sonríe mientras camina por una llanura. Lleva gorra y camiseta blanca. Detrás hay un árbol y dromedarios.">
+        <img data-foto="fundadora" class="retrato" src="assets/fotos/maria-camila.jpg" width="600" height="800" loading="lazy" alt="Maria Camila sonríe mientras camina por una llanura. Lleva gorra y camiseta blanca. Detrás hay un árbol y dromedarios.">
         <div class="pila">
-          <h2>Maria Camila Garcia Vanegas</h2>
-          <p class="entrada">Fundadora de la Fundación Maktub.</p>
-          <div class="pendiente"><strong>Mensaje de la fundadora</strong>Aquí irá, en sus propias palabras, por qué decidió crear la fundación.</div>
+          <h2 data-texto="origen_titulo_2">Maria Camila Garcia Vanegas</h2>
+          <p class="entrada" data-texto="origen_texto_4">Fundadora de la Fundación Maktub.</p>
+          <div class="pendiente" data-texto="origen_mensaje"><strong>Mensaje de la fundadora</strong>Aquí irá, en sus propias palabras, por qué decidió crear la fundación.</div>
         </div>
       </div>
     </div>
@@ -75,40 +76,40 @@
   <section class="valores" id="valores">
     <div class="banda">
       <div class="contenido">
-        <h2>Los valores que guían cada decisión</h2>
-        <p class="entrada">Estos seis principios hacen parte de nuestros estatutos. Orientan con quién trabajamos, cómo lo hacemos y qué no estamos dispuestos a aceptar.</p>
+        <h2 data-texto="valores_titulo_1">Los valores que guían cada decisión</h2>
+        <p class="entrada" data-texto="valores_texto_1">Estos seis principios hacen parte de nuestros estatutos. Orientan con quién trabajamos, cómo lo hacemos y qué no estamos dispuestos a aceptar.</p>
       </div>
     </div>
     <ul class="mosaico">
       <li>
         <svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#2f2018" stroke-width="7" stroke-linecap="round"><path d="M16 72V40L10 22"/><path d="M64 72V40l6-18"/></g><path d="M40 72V28" stroke="#8a4526" stroke-width="7" stroke-linecap="round"/><circle cx="9" cy="16" r="7" fill="#2f2018"/><circle cx="71" cy="16" r="7" fill="#2f2018"/><circle cx="40" cy="18" r="9" fill="#8a4526"/></svg>
-        <h3>Las decisiones se toman con ellas</h3>
-        <p>Las personas con discapacidad lideran y participan de verdad en las decisiones que las afectan.</p>
+        <h3 data-texto="valores_subtitulo_1">Las decisiones se toman con ellas</h3>
+        <p data-texto="valores_texto_2">Las personas con discapacidad lideran y participan de verdad en las decisiones que las afectan.</p>
       </li>
       <li>
         <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M4 68 56 44h20v24z" fill="#8a4526"/><path d="M8 48 56 24h18" fill="none" stroke="#2f2018" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46v14M56 24v18M72 24v18" stroke="#2f2018" stroke-width="5" stroke-linecap="round"/></svg>
-        <h3>Accesible para cada persona</h3>
-        <p>Buscamos la accesibilidad universal y hacemos los ajustes razonables que cada quien necesita.</p>
+        <h3 data-texto="valores_subtitulo_2">Accesible para cada persona</h3>
+        <p data-texto="valores_texto_3">Buscamos la accesibilidad universal y hacemos los ajustes razonables que cada quien necesita.</p>
       </li>
       <li>
         <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 48C20 34 16 24 22 15c5-7 14-6 18 2 4-8 13-9 18-2 6 9 2 19-18 33z" fill="#8a4526"/><path d="M8 48c4 16 14 22 32 22s28-6 32-22" fill="none" stroke="#2f2018" stroke-width="7" stroke-linecap="round"/></svg>
-        <h3>Dignidad e igualdad</h3>
-        <p>Tratamos a cada persona con igual respeto. No aceptamos ninguna forma de discriminación.</p>
+        <h3 data-texto="valores_subtitulo_3">Dignidad e igualdad</h3>
+        <p data-texto="valores_texto_4">Tratamos a cada persona con igual respeto. No aceptamos ninguna forma de discriminación.</p>
       </li>
       <li>
         <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M26 36V24a14 14 0 0 1 28 0v12" fill="none" stroke="#2f2018" stroke-width="7"/><rect x="14" y="36" width="52" height="36" rx="8" fill="#8a4526"/><circle cx="40" cy="51" r="5" fill="#fff"/><path d="M40 53v9" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
-        <h3>Tu historia es tuya</h3>
-        <p>Pedimos consentimiento informado y cuidamos la privacidad y la confidencialidad.</p>
+        <h3 data-texto="valores_subtitulo_4">Tu historia es tuya</h3>
+        <p data-texto="valores_texto_5">Pedimos consentimiento informado y cuidamos la privacidad y la confidencialidad.</p>
       </li>
       <li>
         <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M6 42a34 32 0 0 1 68 0q-8-8-17 0-8-8-17 0-9-8-17 0-9-8-17 0z" fill="#8a4526"/><path d="M40 6v4M40 42v22a7 7 0 0 0 14 0" fill="none" stroke="#2f2018" stroke-width="6" stroke-linecap="round"/></svg>
-        <h3>Protección ante todo</h3>
-        <p>Actuamos contra la explotación, el abuso y el acoso, con rutas de derivación seguras.</p>
+        <h3 data-texto="valores_subtitulo_5">Protección ante todo</h3>
+        <p data-texto="valores_texto_6">Actuamos contra la explotación, el abuso y el acoso, con rutas de derivación seguras.</p>
       </li>
       <li>
         <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 24C30 14 18 14 6 17v46c12-3 24-3 34 7z" fill="#8a4526"/><path d="M40 24c10-10 22-10 34-7v46c-12-3-24-3-34 7z" fill="#2f2018"/><path d="M49 34q8-5 16-4M49 46q8-5 16-4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <h3>Cuentas claras</h3>
-        <p>Somos transparentes y rendimos cuentas de lo que hacemos y de cada recurso que recibimos.</p>
+        <h3 data-texto="valores_subtitulo_6">Cuentas claras</h3>
+        <p data-texto="valores_texto_7">Somos transparentes y rendimos cuentas de lo que hacemos y de cada recurso que recibimos.</p>
       </li>
     </ul>
   </section>
@@ -116,64 +117,72 @@
   <section class="banda hacemos" id="que-hacemos">
     <div class="contenido">
       <div class="fijo">
-        <h2>Lo que hacemos para que participar sea posible</h2>
-        <p class="nota">No prestamos atención clínica. El apoyo entre pares no reemplaza los servicios de salud. Cuando alguien los necesita, orientamos hacia entidades competentes.</p>
+        <h2 data-texto="hacemos_titulo_1">Lo que hacemos para que participar sea posible</h2>
+        <p class="nota" data-texto="hacemos_texto_1">No prestamos atención clínica. El apoyo entre pares no reemplaza los servicios de salud. Cuando alguien los necesita, orientamos hacia entidades competentes.</p>
       </div>
       <ul class="lista">
-        <li><h3>Apoyo entre pares y mentoría</h3><p>Grupos para acompañarse, ganar confianza y aprender habilidades para la vida, el liderazgo y la autogestión.</p></li>
-        <li><h3>Derechos y toma de conciencia</h3><p>Trabajo con familias, comunidades e instituciones para promover la accesibilidad y los derechos.</p></li>
-        <li><h3>Espacios comunitarios accesibles</h3><p>Lugares seguros, creados o adecuados para reunirse, aprender y participar.</p></li>
-        <li><h3>Información y orientación</h3><p>Conexión con servicios de educación, formación, medios de vida, protección y salud que prestan entidades competentes.</p></li>
-        <li><h3>Apoyos para poder participar</h3><p>Alimentación, transporte e interpretación en las actividades programadas.</p></li>
-        <li><h3>Cooperación internacional</h3><p>Proyectos con organizaciones de otros países, con convenios escritos y responsabilidades claras.</p></li>
+        <li><h3 data-texto="hacemos_subtitulo_1">Apoyo entre pares y mentoría</h3><p data-texto="hacemos_texto_2">Grupos para acompañarse, ganar confianza y aprender habilidades para la vida, el liderazgo y la autogestión.</p></li>
+        <li><h3 data-texto="hacemos_subtitulo_2">Derechos y toma de conciencia</h3><p data-texto="hacemos_texto_3">Trabajo con familias, comunidades e instituciones para promover la accesibilidad y los derechos.</p></li>
+        <li><h3 data-texto="hacemos_subtitulo_3">Espacios comunitarios accesibles</h3><p data-texto="hacemos_texto_4">Lugares seguros, creados o adecuados para reunirse, aprender y participar.</p></li>
+        <li><h3 data-texto="hacemos_subtitulo_4">Información y orientación</h3><p data-texto="hacemos_texto_5">Conexión con servicios de educación, formación, medios de vida, protección y salud que prestan entidades competentes.</p></li>
+        <li><h3 data-texto="hacemos_subtitulo_5">Apoyos para poder participar</h3><p data-texto="hacemos_texto_6">Alimentación, transporte e interpretación en las actividades programadas.</p></li>
+        <li><h3 data-texto="hacemos_subtitulo_6">Cooperación internacional</h3><p data-texto="hacemos_texto_7">Proyectos con organizaciones de otros países, con convenios escritos y responsabilidades claras.</p></li>
       </ul>
     </div>
   </section>
 
   <section class="proyecto" id="proyecto">
-    <img src="assets/sala.svg" width="1200" height="630" loading="lazy" alt="Ilustración: una sala comunitaria con rampa y baranda. Una mujer en silla de ruedas sube por la rampa y otras tres personas esperan junto a la entrada.">
+    <img data-foto="proyecto" src="assets/sala.svg" width="1200" height="630" loading="lazy" alt="Ilustración: una sala comunitaria con rampa y baranda. Una mujer en silla de ruedas sube por la rampa y otras tres personas esperan junto a la entrada.">
     <div class="banda">
       <div class="contenido">
         <div class="cabeza">
-          <h2>Nuestro primer proyecto: un lugar propio para encontrarse en Kakuma</h2>
-          <p>Está en preparación. Será un programa liderado por la comunidad en el campo de refugiados de Kakuma, el asentamiento de Kalobeyei y las comunidades de acogida, en Turkana, Kenia. Tendrá una sala accesible para grupos de apoyo, aprendizaje y liderazgo, con alimentación en las actividades.</p>
+          <h2 data-texto="proyecto_titulo_1">Nuestro primer proyecto: un lugar propio para encontrarse en Kakuma</h2>
+          <p data-texto="proyecto_texto_1">Está en preparación. Será un programa liderado por la comunidad en el campo de refugiados de Kakuma, el asentamiento de Kalobeyei y las comunidades de acogida, en Turkana, Kenia. Tendrá una sala accesible para grupos de apoyo, aprendizaje y liderazgo, con alimentación en las actividades.</p>
         </div>
-        <figure class="fotos">
-          <img class="ancha" src="assets/fotos/grupo.jpg" width="1280" height="720" loading="lazy" alt="Maria Camila y siete personas, hombres y mujeres, de pie frente a un edificio amarillo con puerta azul. El aviso que hay entre ellas está cubierto.">
-          <img class="alta" src="assets/fotos/dromedario.jpg" width="739" height="1050" loading="lazy" alt="Un dromedario al borde de una carretera, frente a tierra arenosa, acacias y cerros.">
-          <img class="ancha segunda" src="assets/fotos/cerro.jpg" width="1600" height="900" loading="lazy" alt="Cerro de piedra oscura sobre una llanura de tierra ocre, con arbustos verdes y un cielo azul con nubes.">
-          <img class="media" src="assets/fotos/manillas.jpg" width="900" height="700" loading="lazy" alt="Un brazo con dos manillas tejidas en cuentas: una celeste con rojo y amarillo, y otra con los colores de la bandera de Kenia.">
-          <figcaption>Maria Camila con un grupo en Kakuma, y paisajes y tejidos de Kenia.</figcaption>
-        </figure>
         <dl class="metas">
-          <div><dt>personas con discapacidad como participantes directas (meta)</dt><dd>300</dd></div>
-          <div><dt>familiares, personas cuidadoras y miembros de la comunidad (alcance indirecto, meta)</dt><dd>600</dd></div>
-          <div><dt>meses de duración prevista</dt><dd>12</dd></div>
+          <div><dt data-texto="proyecto_etiqueta_1">personas con discapacidad como participantes directas (meta)</dt><dd data-texto="proyecto_cifra_1">300</dd></div>
+          <div><dt data-texto="proyecto_etiqueta_2">familiares, personas cuidadoras y miembros de la comunidad (alcance indirecto, meta)</dt><dd data-texto="proyecto_cifra_2">600</dd></div>
+          <div><dt data-texto="proyecto_etiqueta_3">meses de duración prevista</dt><dd data-texto="proyecto_cifra_3">12</dd></div>
         </dl>
         <ol class="etapas">
-        <li style="--largo:40%"><strong>Meses 1 y 2</strong>Escuchar y preparar<span>Consulta con las personas participantes, registro y elección de la sala.</span></li>
-        <li style="--largo:40%"><strong>Meses 3 y 4</strong>Abrir las puertas<span>Orientación y primeros grupos de apoyo entre pares.</span></li>
-        <li style="--largo:100%"><strong>Meses 5 a 9</strong>Actividades regulares<span>Liderazgo, derechos y habilidades, sesiones para mujeres, niñas y niños, y trabajo con familias y comunidad.</span></li>
-        <li style="--largo:40%"><strong>Meses 10 y 11</strong>Liderar<span>Sesiones guiadas por las propias personas participantes.</span></li>
-        <li style="--largo:20%"><strong>Mes 12</strong>Evaluar<span>Revisión conjunta y plan del año siguiente.</span></li>
+        <li style="--largo:40%"><strong data-texto="proyecto_etiqueta_4">Meses 1 y 2</strong><b data-texto="proyecto_subtitulo_1">Escuchar y preparar</b><span data-texto="proyecto_texto_2">Consulta con las personas participantes, registro y elección de la sala.</span></li>
+        <li style="--largo:40%"><strong data-texto="proyecto_etiqueta_5">Meses 3 y 4</strong><b data-texto="proyecto_subtitulo_2">Abrir las puertas</b><span data-texto="proyecto_texto_3">Orientación y primeros grupos de apoyo entre pares.</span></li>
+        <li style="--largo:100%"><strong data-texto="proyecto_etiqueta_6">Meses 5 a 9</strong><b data-texto="proyecto_subtitulo_3">Actividades regulares</b><span data-texto="proyecto_texto_4">Liderazgo, derechos y habilidades, sesiones para mujeres, niñas y niños, y trabajo con familias y comunidad.</span></li>
+        <li style="--largo:40%"><strong data-texto="proyecto_etiqueta_7">Meses 10 y 11</strong><b data-texto="proyecto_subtitulo_4">Liderar</b><span data-texto="proyecto_texto_5">Sesiones guiadas por las propias personas participantes.</span></li>
+        <li style="--largo:20%"><strong data-texto="proyecto_etiqueta_8">Mes 12</strong><b data-texto="proyecto_subtitulo_5">Evaluar</b><span data-texto="proyecto_texto_6">Revisión conjunta y plan del año siguiente.</span></li>
         </ol>
       </div>
+    </div>
+  </section>
+
+  <section class="banda" id="galeria">
+    <div class="contenido pila">
+      <h2 data-texto="galeria_titulo_1">Momentos que nos acompañan</h2>
+      <p class="entrada" data-texto="galeria_texto_1">Personas, lugares y encuentros que le dan sentido a lo que hacemos.</p>
+      <!-- Fotos de respaldo: cuando hay servidor, js/galeria.js pone las más recientes -->
+      <ul class="galeria" data-galeria="inicio">
+        <li style="--r:1.778"><a href="assets/fotos/grupo.jpg"><img src="assets/fotos/grupo.jpg" width="1280" height="720" loading="lazy" alt="Maria Camila y siete personas, hombres y mujeres, de pie frente a un edificio amarillo con puerta azul. El aviso que hay entre ellas está cubierto."></a><p>Maria Camila con un grupo en Kakuma</p></li>
+        <li style="--r:0.704"><a href="assets/fotos/dromedario.jpg"><img src="assets/fotos/dromedario.jpg" width="739" height="1050" loading="lazy" alt="Un dromedario al borde de una carretera, frente a tierra arenosa, acacias y cerros."></a><p>Un dromedario junto a la carretera</p></li>
+        <li style="--r:1.778"><a href="assets/fotos/cerro.jpg"><img src="assets/fotos/cerro.jpg" width="1600" height="900" loading="lazy" alt="Cerro de piedra oscura sobre una llanura de tierra ocre, con arbustos verdes y un cielo azul con nubes."></a><p>La llanura y el cerro</p></li>
+        <li style="--r:1.286"><a href="assets/fotos/manillas.jpg"><img src="assets/fotos/manillas.jpg" width="900" height="700" loading="lazy" alt="Un brazo con dos manillas tejidas en cuentas: una celeste con rojo y amarillo, y otra con los colores de la bandera de Kenia."></a><p>Manillas tejidas en cuentas</p></li>
+      </ul>
+      <p><a class="boton" href="galeria/" data-texto="galeria_boton_1">Ver toda la galería</a></p>
     </div>
   </section>
 
   <section class="banda etica" id="transparencia">
     <div class="contenido">
       <div class="fijo">
-        <h2>La confianza se cuida con reglas claras</h2>
-        <p>Estos compromisos están en los estatutos de la Fundación.</p>
+        <h2 data-texto="transparencia_titulo_1">La confianza se cuida con reglas claras</h2>
+        <p data-texto="transparencia_texto_1">Estos compromisos están en los estatutos de la Fundación.</p>
       </div>
       <ul class="lista">
-        <li><h3>Sin ánimo de lucro, siempre</h3><p>Los excedentes no se reparten. Se reinvierten por completo en la misión.</p></li>
-        <li><h3>Cada pago tiene soporte</h3><p>Los recursos se manejan en cuentas a nombre de la Fundación y se destinan solo a su objeto.</p></li>
-        <li><h3>Cada proyecto, por separado</h3><p>Los recursos se registran por proyecto y por financiador, y los de Colombia aparte de los del exterior.</p></li>
-        <li><h3>Donaciones de origen limpio</h3><p>No aceptamos recursos de origen ilícito o que no se pueda verificar, ni donaciones con condiciones contrarias a los estatutos.</p></li>
-        <li><h3>Conflictos de interés a la vista</h3><p>Quien tenga un interés personal, familiar o económico en una decisión debe declararlo por escrito.</p></li>
-        <li><h3>Imágenes solo con permiso</h3><p>Usamos datos personales e imágenes únicamente con autorización informada y conforme a la ley.</p></li>
+        <li><h3 data-texto="transparencia_subtitulo_1">Sin ánimo de lucro, siempre</h3><p data-texto="transparencia_texto_2">Los excedentes no se reparten. Se reinvierten por completo en la misión.</p></li>
+        <li><h3 data-texto="transparencia_subtitulo_2">Cada pago tiene soporte</h3><p data-texto="transparencia_texto_3">Los recursos se manejan en cuentas a nombre de la Fundación y se destinan solo a su objeto.</p></li>
+        <li><h3 data-texto="transparencia_subtitulo_3">Cada proyecto, por separado</h3><p data-texto="transparencia_texto_4">Los recursos se registran por proyecto y por financiador, y los de Colombia aparte de los del exterior.</p></li>
+        <li><h3 data-texto="transparencia_subtitulo_4">Donaciones de origen limpio</h3><p data-texto="transparencia_texto_5">No aceptamos recursos de origen ilícito o que no se pueda verificar, ni donaciones con condiciones contrarias a los estatutos.</p></li>
+        <li><h3 data-texto="transparencia_subtitulo_5">Conflictos de interés a la vista</h3><p data-texto="transparencia_texto_6">Quien tenga un interés personal, familiar o económico en una decisión debe declararlo por escrito.</p></li>
+        <li><h3 data-texto="transparencia_subtitulo_6">Imágenes solo con permiso</h3><p data-texto="transparencia_texto_7">Usamos datos personales e imágenes únicamente con autorización informada y conforme a la ley.</p></li>
       </ul>
     </div>
   </section>
@@ -181,22 +190,22 @@
   <section class="banda ayudar" id="ayudar">
     <div class="contenido">
       <div class="pila">
-        <h2>Escribe esta historia con nosotros</h2>
-        <p class="entrada">Un mensaje basta para empezar. Cuéntanos quién eres y cómo te gustaría ayudar.</p>
+        <h2 data-texto="ayudar_titulo_1">Escribe esta historia con nosotros</h2>
+        <p class="entrada" data-texto="ayudar_texto_1">Un mensaje basta para empezar. Cuéntanos quién eres y cómo te gustaría ayudar.</p>
       </div>
       <ul class="formas">
-        <li><h3>Dar tu tiempo</h3><p>Acompaña actividades o comparte lo que sabes hacer.</p><a href="mailto:fundacionmaktubinfo@gmail.com?subject=Quiero%20ser%20voluntario%20o%20voluntaria">Escribir sobre voluntariado</a></li>
-        <li><h3>Sumar tu organización</h3><p>Buscamos entidades, colectivos de personas con discapacidad y empresas que quieran trabajar en conjunto.</p><a href="mailto:fundacionmaktubinfo@gmail.com?subject=Propuesta%20de%20alianza">Proponer una alianza</a></li>
-        <li><h3>Donar</h3><p>Todavía no recibimos donaciones. Publicaremos aquí los canales oficiales cuando estén abiertos.</p></li>
+        <li><h3 data-texto="ayudar_subtitulo_1">Dar tu tiempo</h3><p data-texto="ayudar_texto_2">Acompaña actividades o comparte lo que sabes hacer.</p><a href="mailto:fundacionmaktubinfo@gmail.com?subject=Quiero%20ser%20voluntario%20o%20voluntaria" data-texto="ayudar_boton_1">Escribir sobre voluntariado</a></li>
+        <li><h3 data-texto="ayudar_subtitulo_2">Sumar tu organización</h3><p data-texto="ayudar_texto_3">Buscamos entidades, colectivos de personas con discapacidad y empresas que quieran trabajar en conjunto.</p><a href="mailto:fundacionmaktubinfo@gmail.com?subject=Propuesta%20de%20alianza" data-texto="ayudar_boton_2">Proponer una alianza</a></li>
+        <li><h3 data-texto="ayudar_subtitulo_3">Donar</h3><p data-texto="ayudar_texto_4">Todavía no recibimos donaciones. Publicaremos aquí los canales oficiales cuando estén abiertos.</p></li>
       </ul>
       <div class="contacto">
         <div>
-          <h3>Escríbenos</h3>
+          <h3 data-texto="ayudar_subtitulo_4">Escríbenos</h3>
           <p class="correo" id="correo">fundacionmaktubinfo@gmail.com</p>
           <p id="aviso" role="status"></p>
         </div>
         <div class="acciones">
-          <a class="boton claro" href="mailto:fundacionmaktubinfo@gmail.com">Enviar un correo</a>
+          <a class="boton claro" href="mailto:fundacionmaktubinfo@gmail.com" data-texto="ayudar_boton_3">Enviar un correo</a>
           <button class="boton" id="copiar" type="button" hidden>Copiar el correo</button>
         </div>
       </div>
@@ -209,19 +218,23 @@
   <div class="contenido">
     <div class="pila">
       <a class="marca" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="10.5" rx="6.6" ry="9" fill="#c9674a" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.5" rx="6.6" ry="9" fill="#b04f33" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.5" rx="6.6" ry="9" fill="#c9674a" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.5" rx="6.6" ry="9" fill="#b04f33" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.5" rx="6.6" ry="9" fill="#da8a67" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="4.6" fill="#e0a94a"/></svg>Fundación Maktub</a>
-      <p>Santiago de Cali, Valle del Cauca, Colombia.</p>
-      <p>Entidad sin ánimo de lucro en proceso de constitución. NIT pendiente.</p>
+      <p data-texto="pie_texto_1">Santiago de Cali, Valle del Cauca, Colombia.</p>
+      <p data-texto="pie_texto_2">Entidad sin ánimo de lucro en proceso de constitución. NIT pendiente.</p>
     </div>
     <nav aria-label="Pie de página">
       <a href="#quienes-somos">Quiénes somos</a>
       <a href="#valores">Valores</a>
       <a href="#que-hacemos">Qué hacemos</a>
       <a href="#proyecto">Proyecto</a>
+      <a href="#galeria">Galería</a>
       <a href="#transparencia">Transparencia</a>
       <a href="#ayudar">Cómo ayudar</a>
+      <a href="cuenta/" rel="nofollow">Entrar</a>
     </nav>
   </div>
 </footer>
+<script src="js/contenido.js"></script>
+<script src="js/galeria.js"></script>
 <script src="js/sitio.js"></script>
 </body>
 </html>
