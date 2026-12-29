@@ -8,6 +8,7 @@ Página web de la Fundación Maktub (Cali, Colombia). Es un sitio estático, sin
 - `js/sitio.js`: menú del celular y botón para copiar el correo
 - `js/contenido.js`: pone en la página los textos y fotos guardados desde el panel
 - `js/api.js`: llamadas al servidor
+- `galeria/` y `js/galeria.js`: galería pública, agrupada por proyecto
 - `cuenta/`: entrar, crear contraseña y perfil
 - `admin/`: panel para editar la página y manejar cuentas
 - `servidor/`: API, base de datos y permisos (Cloudflare Workers y D1)
@@ -21,11 +22,13 @@ Para verla en el computador: `python3 -m http.server` y abrir `http://localhost:
 
 | Rol | Puede |
 | --- | --- |
-| Administrador | Editar textos y fotos, y manejar cuentas |
-| Staff | Editar textos y fotos |
+| Administrador | Editar textos, fotos y la galería, y manejar cuentas |
+| Staff | Editar textos, fotos y la galería |
 | Donador | Ver y borrar su propia cuenta |
 
 Para que un elemento nuevo sea editable, agrégale `data-texto="clave"` o `data-foto="clave"` (en un `img`), con una clave única de letras minúsculas, números y `_`. No cambies las claves que ya existen, porque ahí están guardados los cambios.
+
+La galería guarda hasta 750 fotos, porque el plan gratis de D1 da 500 MB por base de datos. Para tener más hay que pasar las fotos a R2, que pide un método de pago. Las cuatro fotos iniciales están también en el HTML, como respaldo donde no hay servidor.
 
 Las cuentas nuevas y los cambios de contraseña usan un enlace de un solo uso, que el administrador copia del panel y comparte. El registro de donadores está apagado: se enciende con `REGISTRO_DONADORES` en `wrangler.jsonc`, cuando exista la política de tratamiento de datos.
 

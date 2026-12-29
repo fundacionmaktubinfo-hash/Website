@@ -36,6 +36,19 @@ const leerRol = (valor) => {
   if (!ROLES.includes(valor)) throw new Falla(400, 'Ese rol no existe.');
   return valor;
 };
+const opcional = (valor, nombre, maximo) => (valor ? texto(valor, nombre, maximo) : '');
+const JPEG = 'data:image/jpeg;base64,';
+const leerJpeg = (valor, maximo) => {
+  if (typeof valor !== 'string' || valor.length > maximo || !valor.startsWith(JPEG)) throw new Falla(400, 'Esa foto no se puede usar.');
+  return valor;
+};
+const leerMedida = (n) => {
+  if (!Number.isInteger(n) || n < 1 || n > 5000) throw new Falla(400, 'Esa foto no se puede usar.');
+  return n;
+};
+const leerPermiso = (valor) => {
+  if (valor !== true) throw new Falla(400, 'Confirma que hay autorización para publicar la foto.');
+};
 // El navegador envía el resultado de PBKDF2 (ver js/api.js), nunca la contraseña.
 const leerPrueba = (valor) => {
   if (typeof valor !== 'string' || !/^[0-9a-f]{64}$/.test(valor)) throw new Falla(400, 'Revisa la contraseña.');
@@ -113,6 +126,22 @@ const otroUsuario = async (c, yo) => {
   if (!usuario) throw new Falla(404, 'Esa cuenta ya no existe.');
   return usuario;
 };
+
+// El plan gratis da 500 MB por base de datos; cada foto ocupa como mucho 0,6 MB.
+const TOPE_GALERIA = 750;
+const leerProyecto = async (c, id) => {
+  if (!id) return null;
+  if (!await c.db.prepare('SELECT 1 FROM proyectos WHERE id = ?').bind(String(id)).first()) throw new Falla(404, 'Ese proyecto ya no existe.');
+  return id;
+};
+const imagenDeGaleria = async (c, columna) => {
+  const foto = await c.db.prepare(`SELECT ${columna} AS datos FROM galeria WHERE id = ?`).bind(c.id).first();
+  if (!foto?.datos) throw new Falla(404, 'Esa foto ya no existe.');
+  const bytes = Uint8Array.from(atob(foto.datos.slice(JPEG.length)), (x) => x.charCodeAt(0));
+  // Un día de caché: si se borra una foto, no debe quedar guardada mucho tiempo.
+  return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' } });
+};
+const debeExistir = (r, mensaje) => { if (!r.meta.changes) throw new Falla(404, mensaje); };
 
 const RUTAS = {
   /* Página pública */
@@ -217,10 +246,10 @@ const RUTAS = {
   'PUT fotos/:id': async (c) => {
     const yo = await exigir(c, 'admin', 'staff');
     const clave = leerClave(c.id);
-    const { src, ancho, alto } = c.datos;
-    if (typeof src !== 'string' || src.length > 1000000 || !src.startsWith('data:image/jpeg;base64,')) throw new Falla(400, 'Esa foto no se puede usar.');
-    if (![ancho, alto].every((n) => Number.isInteger(n) && n > 0 && n <= 5000)) throw new Falla(400, 'Esa foto no se puede usar.');
-    if (c.datos.permiso !== true) throw new Falla(400, 'Confirma que hay autorización para publicar la foto.');
+    const src = leerJpeg(c.datos.src, 1000000);
+    const ancho = leerMedida(c.datos.ancho);
+    const alto = leerMedida(c.datos.alto);
+    leerPermiso(c.datos.permiso);
     const alt = texto(c.datos.alt, 'qué se ve en la foto', 500);
     const id = crypto.randomUUID();
     await c.db.batch([
@@ -234,6 +263,82 @@ const RUTAS = {
     await c.db.batch([
       c.db.prepare('DELETE FROM fotos WHERE clave = ?').bind(leerClave(c.id)),
       anotar(c, yo, `foto original: ${c.id}`),
+    ]);
+    return json({});
+  },
+
+  /* Galería */
+  'GET galeria': async (c) => {
+    const [proyectos, fotos] = await c.db.batch([
+      c.db.prepare('SELECT id, nombre, descripcion FROM proyectos ORDER BY creado DESC'),
+      c.db.prepare('SELECT id, proyecto, alt, pie, ancho, alto, ruta FROM galeria ORDER BY creado DESC, id'),
+    ]);
+    return json({ proyectos: proyectos.results, fotos: fotos.results });
+  },
+  'GET galeria/:id/mini': (c) => imagenDeGaleria(c, 'mini'),
+  'GET galeria/:id/grande': (c) => imagenDeGaleria(c, 'datos'),
+  'POST galeria': async (c) => {
+    const yo = await exigir(c, 'admin', 'staff');
+    const src = leerJpeg(c.datos.src, 500000);
+    const mini = leerJpeg(c.datos.mini, 90000);
+    leerPermiso(c.datos.permiso);
+    const { n } = await c.db.prepare('SELECT COUNT(*) AS n FROM galeria').first();
+    if (n >= TOPE_GALERIA) throw new Falla(409, `La galería llegó a su tope de ${TOPE_GALERIA} fotos. Borra algunas para subir más.`);
+    const id = crypto.randomUUID();
+    await c.db.batch([
+      c.db.prepare('INSERT INTO galeria (id, proyecto, alt, pie, ancho, alto, creado, mini, datos) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, await leerProyecto(c, c.datos.proyecto), texto(c.datos.alt, 'qué se ve en la foto', 500), opcional(c.datos.pie, 'pie de foto', 200),
+          leerMedida(c.datos.ancho), leerMedida(c.datos.alto), Date.now(), mini, src),
+      anotar(c, yo, `galería, foto nueva: ${id}, con autorización confirmada`),
+    ]);
+    return json({ id });
+  },
+  'PATCH galeria/:id': async (c) => {
+    const yo = await exigir(c, 'admin', 'staff');
+    const [r] = await c.db.batch([
+      c.db.prepare('UPDATE galeria SET proyecto = ?, alt = ?, pie = ? WHERE id = ?')
+        .bind(await leerProyecto(c, c.datos.proyecto), texto(c.datos.alt, 'qué se ve en la foto', 500), opcional(c.datos.pie, 'pie de foto', 200), c.id),
+      anotar(c, yo, `galería, foto cambiada: ${c.id}`),
+    ]);
+    debeExistir(r, 'Esa foto ya no existe.');
+    return json({});
+  },
+  'DELETE galeria/:id': async (c) => {
+    const yo = await exigir(c, 'admin', 'staff');
+    await c.db.batch([
+      c.db.prepare('DELETE FROM galeria WHERE id = ?').bind(c.id),
+      anotar(c, yo, `galería, foto borrada: ${c.id}`),
+    ]);
+    return json({});
+  },
+  'POST proyectos': async (c) => {
+    const yo = await exigir(c, 'admin', 'staff');
+    const id = crypto.randomUUID();
+    const r = await c.db.prepare('INSERT INTO proyectos (id, nombre, descripcion, creado) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING')
+      .bind(id, texto(c.datos.nombre, 'nombre del proyecto', 100), opcional(c.datos.descripcion, 'descripción', 500), Date.now()).run();
+    if (!r.meta.changes) throw new Falla(409, 'Ya hay un proyecto con ese nombre.');
+    await anotar(c, yo, `proyecto nuevo: ${id}`).run();
+    return json({ id });
+  },
+  'PATCH proyectos/:id': async (c) => {
+    const yo = await exigir(c, 'admin', 'staff');
+    const nombre = texto(c.datos.nombre, 'nombre del proyecto', 100);
+    const igual = await c.db.prepare('SELECT 1 FROM proyectos WHERE nombre = ? AND id <> ?').bind(nombre, c.id).first();
+    if (igual) throw new Falla(409, 'Ya hay un proyecto con ese nombre.');
+    const [r] = await c.db.batch([
+      c.db.prepare('UPDATE proyectos SET nombre = ?, descripcion = ? WHERE id = ?').bind(nombre, opcional(c.datos.descripcion, 'descripción', 500), c.id),
+      anotar(c, yo, `proyecto cambiado: ${c.id}`),
+    ]);
+    debeExistir(r, 'Ese proyecto ya no existe.');
+    return json({});
+  },
+  // Las fotos del proyecto borrado quedan en la galería, sin proyecto.
+  'DELETE proyectos/:id': async (c) => {
+    const yo = await exigir(c, 'admin', 'staff');
+    await c.db.batch([
+      c.db.prepare('UPDATE galeria SET proyecto = NULL WHERE proyecto = ?').bind(c.id),
+      c.db.prepare('DELETE FROM proyectos WHERE id = ?').bind(c.id),
+      anotar(c, yo, `proyecto borrado: ${c.id}`),
     ]);
     return json({});
   },

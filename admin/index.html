@@ -30,6 +30,7 @@
   <div class="pestanas" role="group" aria-label="Qué ver">
     <button type="button" data-ver="editar" aria-pressed="true">Editar</button>
     <button type="button" data-ver="previa" aria-pressed="false">Vista previa</button>
+    <button type="button" id="ver-galeria" data-ver="galeria" aria-pressed="false">Galería</button>
     <button type="button" id="ver-personas" data-ver="personas" aria-pressed="false" hidden>Personas</button>
   </div>
   <main class="editor">
@@ -38,11 +39,41 @@
     <div id="campos"></div>
   </main>
   <iframe class="previa" id="previa" title="Vista previa de la página"></iframe>
-  <section class="personas" aria-labelledby="t-personas">
+  <section class="personas zona-galeria" aria-labelledby="t-galeria">
+    <h1 id="t-galeria">Galería</h1>
+    <p>Aquí las fotos se publican al subirlas. Puedes agruparlas por proyecto.</p>
+    <form id="subir">
+      <h2>Subir fotos</h2>
+      <label for="g-proyecto">Proyecto</label>
+      <select id="g-proyecto"></select>
+      <label for="g-archivos">Fotos</label>
+      <input id="g-archivos" type="file" accept="image/*" multiple aria-describedby="g-ayuda">
+      <p class="ayuda" id="g-ayuda">Puedes escoger hasta 20 a la vez.</p>
+      <ul class="cola" id="g-cola"></ul>
+      <div id="g-final" hidden>
+        <label class="permiso"><input id="g-permiso" type="checkbox">Tengo autorización para publicar estas fotos. Las personas que aparecen dieron su consentimiento; si son menores, lo dio su familia o tutor.</label>
+        <button class="boton" type="submit">Publicar fotos</button>
+      </div>
+      <p id="g-aviso" role="status"></p>
+    </form>
+    <p class="falla" id="g-falla" role="alert" hidden></p>
+    <h2>Proyectos</h2>
+    <form class="en-linea" id="g-nuevo">
+      <label for="g-nombre">Proyecto nuevo</label>
+      <input id="g-nombre" maxlength="100" autocomplete="off" required>
+      <label for="g-descripcion">Descripción (opcional)</label>
+      <input id="g-descripcion" maxlength="500" autocomplete="off">
+      <button class="boton" type="submit">Crear proyecto</button>
+    </form>
+    <ul class="lista" id="g-proyectos"></ul>
+    <h2>Fotos publicadas</h2>
+    <ul class="lista" id="g-fotos"></ul>
+  </section>
+  <section class="personas zona-personas" aria-labelledby="t-personas">
     <h1 id="t-personas">Personas con cuenta</h1>
     <ul class="roles">
       <li><strong>Administrador:</strong> maneja las cuentas y edita la página.</li>
-      <li><strong>Staff:</strong> edita textos y fotos.</li>
+      <li><strong>Staff:</strong> edita textos, fotos y la galería.</li>
       <li><strong>Donador:</strong> solo ve su propia cuenta.</li>
     </ul>
     <form id="invitar">

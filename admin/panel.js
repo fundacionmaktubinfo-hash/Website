@@ -1,4 +1,6 @@
 import { pedir } from '../js/api.js';
+import { crear, reducir, TEXTO_PERMISO } from './util.js';
+import { iniciarGaleria } from './galeria.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -8,11 +10,12 @@ const SECCIONES = {
   valores: 'Valores',
   'que-hacemos': 'Qué hacemos',
   proyecto: 'Proyecto',
+  galeria: 'Galería (textos)',
   transparencia: 'Transparencia',
   ayudar: 'Cómo ayudar',
 };
 const ETIQUETAS = { H1: 'Título', H2: 'Título', H3: 'Subtítulo', B: 'Subtítulo', A: 'Texto del botón o enlace', DD: 'Cifra', DT: 'Qué mide la cifra', STRONG: 'Etiqueta', FIGCAPTION: 'Pie de foto' };
-const FOTOS = { fundadora: 'Foto de la fundadora', proyecto: 'Imagen principal del proyecto', grupo: 'Foto 1', dromedario: 'Foto 2', cerro: 'Foto 3', manillas: 'Foto 4' };
+const FOTOS = { fundadora: 'Foto de la fundadora', proyecto: 'Imagen principal del proyecto' };
 const ROLES = { admin: 'Administrador', staff: 'Staff', donador: 'Donador' };
 
 pedir('GET', 'yo').then(({ usuario }) => {
@@ -30,7 +33,8 @@ const textosNuevos = new Map(); // clave → texto, o null para volver al origin
 const fotosNuevas = new Map();  // clave → { src, alt, ancho, alto, permiso } o null
 let pagina;
 
-const hayCambios = () => textosNuevos.size + fotosNuevas.size > 0;
+const galeria = iniciarGaleria(() => pagina?.MaktubGaleria.cargar());
+const hayCambios = () => textosNuevos.size + fotosNuevas.size > 0 || galeria.pendientes();
 const avisar = (texto) => {
   const n = textosNuevos.size + fotosNuevas.size;
   $('publicar').disabled = n === 0;
@@ -68,11 +72,6 @@ async function abrirPanel(usuario) {
   }, true);
 }
 
-const crear = (etiqueta, propiedades = {}, ...hijos) => {
-  const el = Object.assign(document.createElement(etiqueta), propiedades);
-  el.append(...hijos);
-  return el;
-};
 const mostrarEnPrevia = (selector) => pagina.document.querySelector(selector)?.scrollIntoView({ block: 'center', behavior: 'instant' });
 const camposFoto = new Map();
 
@@ -134,7 +133,7 @@ function campoFoto(el) {
     crear('label', { htmlFor: alt.id, textContent: 'Qué se ve en la foto' }),
     crear('p', { textContent: 'Lo escuchan las personas ciegas que visitan la página.' }),
     alt,
-    crear('label', { className: 'permiso' }, permiso, 'Tengo autorización para publicar esta foto. Si aparecen personas, dieron su consentimiento; si son menores, lo dio su familia o tutor.'));
+    crear('label', { className: 'permiso' }, permiso, TEXTO_PERMISO));
   const falla = crear('p', { className: 'falla', hidden: true });
   falla.setAttribute('role', 'alert');
   const volver = crear('button', { type: 'button', className: 'enlace', textContent: 'Volver a la foto original', hidden: !publicada });
@@ -154,7 +153,7 @@ function campoFoto(el) {
     if (!archivo.files[0]) return;
     falla.hidden = true;
     try {
-      const foto = await reducir(archivo.files[0]);
+      const foto = await reducir(archivo.files[0], [1600, 1280, 960], 700000);
       alt.value = '';
       permiso.checked = false;
       fotosNuevas.set(clave, { ...foto, alt: '', permiso: false });
@@ -185,27 +184,6 @@ function campoFoto(el) {
 
   return crear('div', { className: 'campo' },
     crear('label', { htmlFor: id, textContent: FOTOS[clave] || 'Foto' }), muestra, archivo, extra, falla, volver);
-}
-
-// Reduce la foto para que cargue rápido. Al redibujarla también se borran
-// los datos ocultos del archivo, como el lugar donde se tomó.
-async function reducir(archivo) {
-  const imagen = await createImageBitmap(archivo);
-  for (const lado of [1600, 1280, 960]) {
-    const escala = Math.min(1, lado / Math.max(imagen.width, imagen.height));
-    const lienzo = document.createElement('canvas');
-    lienzo.width = Math.round(imagen.width * escala);
-    lienzo.height = Math.round(imagen.height * escala);
-    const pincel = lienzo.getContext('2d');
-    pincel.fillStyle = '#fff';
-    pincel.fillRect(0, 0, lienzo.width, lienzo.height);
-    pincel.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-    for (const calidad of [0.82, 0.7, 0.55]) {
-      const src = lienzo.toDataURL('image/jpeg', calidad);
-      if (src.length < 700000) return { src, ancho: lienzo.width, alto: lienzo.height };
-    }
-  }
-  throw new Error('La foto sigue siendo muy pesada');
 }
 
 $('publicar').addEventListener('click', async () => {
@@ -248,15 +226,17 @@ function ver(cual) {
     $('panel').classList.toggle(`ver-${b.dataset.ver}`, b.dataset.ver === cual);
   }
   if (cual === 'personas') listarPersonas();
+  if (cual === 'galeria') galeria.abrir();
 }
 for (const b of document.querySelectorAll('[data-ver]')) b.addEventListener('click', () => ver(b.dataset.ver));
 
 $('salir').addEventListener('click', async () => {
-  if (hayCambios() && !confirm('Tienes cambios sin publicar. ¿Salir y perderlos?')) return;
+  if (hayCambios() && !confirm('Tienes cambios o fotos sin publicar. ¿Salir y perderlos?')) return;
   try {
     await pedir('POST', 'salir');
     textosNuevos.clear();
     fotosNuevas.clear();
+    galeria.vaciar();
     location.replace('../cuenta/');
   } catch (e) { avisar(e.message); }
 });
