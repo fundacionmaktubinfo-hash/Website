@@ -12,7 +12,7 @@ Para verla en el computador: `python3 -m http.server` y abrir `http://localhost:
 
 ## Antes de publicar la versión final
 
-- [ ] Foto y mensaje de la fundadora
+- [ ] Mensaje de la fundadora
 - [ ] NIT y texto del pie de página, cuando la entidad esté registrada
 - [ ] Canales oficiales de donación
 - [ ] Teléfono, dirección pública y redes sociales, si se quieren mostrar
