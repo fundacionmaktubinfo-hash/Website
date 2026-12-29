@@ -19,23 +19,11 @@ window.MaktubContenido = (() => {
 
   // foto: { src, alt, ancho, alto }, o null para volver a la original
   const ponerFoto = (doc, clave, foto) => {
-    const actual = doc.querySelector(`[data-foto="${clave}"]`);
-    if (!actual) return;
-    const original = originales.get(actual) || actual;
-    if (!foto) {
-      if (actual !== original) actual.replaceWith(original);
-      return;
-    }
-    const img = doc.createElement('img');
-    img.dataset.foto = clave;
-    img.src = foto.src;
-    img.alt = foto.alt;
-    img.width = foto.ancho;
-    img.height = foto.alto;
-    if (original.tagName !== 'IMG') img.className = 'retrato';
-    if (actual.closest('.fotos')) img.style.flexGrow = foto.ancho / foto.alto;
-    originales.set(img, original);
-    actual.replaceWith(img);
+    const img = doc.querySelector(`[data-foto="${clave}"]`);
+    if (!img) return;
+    if (!originales.has(img)) originales.set(img, { src: img.getAttribute('src'), alt: img.alt, ancho: img.getAttribute('width'), alto: img.getAttribute('height') });
+    const { src, alt, ancho, alto } = foto || originales.get(img);
+    Object.assign(img, { src, alt, width: ancho, height: alto });
   };
 
   const ponerTextos = (doc, textos) => {

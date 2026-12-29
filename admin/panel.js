@@ -12,7 +12,7 @@ const SECCIONES = {
   ayudar: 'Cómo ayudar',
 };
 const ETIQUETAS = { H1: 'Título', H2: 'Título', H3: 'Subtítulo', B: 'Subtítulo', A: 'Texto del botón o enlace', DD: 'Cifra', DT: 'Qué mide la cifra', STRONG: 'Etiqueta', FIGCAPTION: 'Pie de foto' };
-const FOTOS = { fundadora: 'Foto de la fundadora', proyecto: 'Imagen principal del proyecto' };
+const FOTOS = { fundadora: 'Foto de la fundadora', proyecto: 'Imagen principal del proyecto', grupo: 'Foto 1', dromedario: 'Foto 2', cerro: 'Foto 3', manillas: 'Foto 4' };
 const ROLES = { admin: 'Administrador', staff: 'Staff', donador: 'Donador' };
 
 pedir('GET', 'yo').then(({ usuario }) => {
@@ -140,8 +140,7 @@ function campoFoto(el) {
   const volver = crear('button', { type: 'button', className: 'enlace', textContent: 'Volver a la foto original', hidden: !publicada });
 
   const mostrar = (actual) => {
-    muestra.hidden = actual?.tagName !== 'IMG';
-    if (!muestra.hidden) muestra.src = actual.src;
+    muestra.src = actual.src;
   };
   mostrar(el);
   camposFoto.set(clave, { mostrar, extra, volver });

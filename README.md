@@ -7,36 +7,41 @@ Página web de la Fundación Maktub (Cali, Colombia). Es un sitio estático, sin
 - `css/estilos.css`: diseño de cada sección
 - `js/sitio.js`: menú del celular y botón para copiar el correo
 - `js/contenido.js`: pone en la página los textos y fotos guardados desde el panel
-- `js/firebase-config.js`: conexión con Firebase
-- `admin/`: login y panel del equipo (`/admin/`)
-- `firebase/firestore.rules`: quién puede leer y escribir
+- `js/api.js`: llamadas al servidor
+- `cuenta/`: entrar, crear contraseña y perfil
+- `admin/`: panel para editar la página y manejar cuentas
+- `servidor/`: API, base de datos y permisos (Cloudflare Workers y D1)
 - `assets/`: ilustraciones originales, franja de cuentas y letras (licencia SIL OFL)
 
 Para verla en el computador: `python3 -m http.server` y abrir `http://localhost:8000`.
 
-## Panel de administración
+## Panel y cuentas
 
-`index.html` guarda los textos y fotos originales. Lo que se publica desde el panel vive en Firebase y se muestra encima. Si alguien cambia en `index.html` un texto que ya se editó en el panel, en la página se sigue viendo el del panel.
+`index.html` guarda los textos y fotos originales. Lo que se publica desde el panel vive en la base de datos y se muestra encima. Si alguien cambia en `index.html` un texto que ya se editó en el panel, en la página se sigue viendo el del panel. Donde no hay servidor, como en GitHub Pages, la página muestra los originales y no se puede entrar.
 
-Para que un elemento nuevo sea editable, agrégale `data-texto="clave"` o `data-foto="clave"` con una clave única, sin puntos. No cambies las claves que ya existen, porque ahí están guardados los cambios.
+| Rol | Puede |
+| --- | --- |
+| Administrador | Editar textos y fotos, y manejar cuentas |
+| Staff | Editar textos y fotos |
+| Donador | Ver y borrar su propia cuenta |
 
-### Conectarlo por primera vez
+Para que un elemento nuevo sea editable, agrégale `data-texto="clave"` o `data-foto="clave"` (en un `img`), con una clave única de letras minúsculas, números y `_`. No cambies las claves que ya existen, porque ahí están guardados los cambios.
 
-En la [consola de Firebase](https://console.firebase.google.com/), con la cuenta de Google de la fundación y el plan gratuito Spark:
+Las cuentas nuevas y los cambios de contraseña usan un enlace de un solo uso, que el administrador copia del panel y comparte. El registro de donadores está apagado: se enciende con `REGISTRO_DONADORES` en `wrangler.jsonc`, cuando exista la política de tratamiento de datos.
 
-1. Crear un proyecto y registrar una app web. Copiar sus datos en `js/firebase-config.js`.
-2. Authentication: activar solo "Correo electrónico/contraseña". En la configuración, desactivar el registro de usuarios nuevos.
-3. Firestore Database: crear la base de datos `(default)` en modo de producción y publicar el contenido de `firebase/firestore.rules` en la pestaña Reglas.
-4. Authentication: agregar el usuario administrador y copiar su UID.
-5. Firestore: crear la colección `admins` con un documento vacío cuyo ID sea ese UID.
+### Publicarlo en Cloudflare por primera vez
 
-Para sumar a otra persona se repiten los pasos 4 y 5. Para quitarla, se borra su documento de `admins`.
+1. `npm install` y `npx wrangler login`.
+2. `npx wrangler d1 create maktub` y copiar el `database_id` en `wrangler.jsonc`.
+3. `npm run base` para crear las tablas.
+4. `npm run publicar`.
+5. `npm run admin -- correo "Nombre" https://direccion-del-sitio` crea el primer administrador e imprime su enlace.
 
-`admin/firebase.js` es el SDK oficial de Firebase 13.5.1 (`firebase/app`, `firebase/auth` y `firebase/firestore/lite`) empaquetado con esbuild.
+Para probar en el computador: `npm run base-local` y `npm run dev`.
 
 ## Antes de publicar la versión final
 
-- [ ] Foto y mensaje de la fundadora
+- [ ] Mensaje de la fundadora
 - [ ] NIT y texto del pie de página, cuando la entidad esté registrada
 - [ ] Canales oficiales de donación
 - [ ] Teléfono, dirección pública y redes sociales, si se quieren mostrar
