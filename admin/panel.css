@@ -27,7 +27,7 @@ a.enlace { display: inline-flex; align-items: center; }
 .pestanas button { flex: 1; max-width: 14rem; min-height: 3rem; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--texto); font: 700 1rem/1 var(--letra-texto); cursor: pointer; }
 .pestanas button[aria-pressed="true"] { border-color: var(--accion); }
 .pestanas [data-ver="previa"] { display: none; }
-.personas { grid-area: 3 / 1 / 4 / -1; overflow-y: auto; padding: var(--e-3) var(--margen); background: var(--fondo); }
+.personas { grid-area: 3 / 1 / 5 / -1; overflow-y: auto; padding: var(--e-3) var(--margen); background: var(--fondo); }
 .personas > * { max-width: 46rem; margin-inline: auto; }
 .personas h1 { font-size: 2rem; }
 .personas h2 { font-size: 1.5rem; }
