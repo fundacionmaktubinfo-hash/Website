@@ -7,6 +7,7 @@ const $ = (id) => document.getElementById(id);
 const SECCIONES = {
   inicio: 'Portada',
   'quienes-somos': 'Quiénes somos',
+  mision: 'Misión y visión',
   valores: 'Valores',
   'que-hacemos': 'Qué hacemos',
   proyecto: 'Proyecto',
@@ -83,7 +84,7 @@ function dibujarCampos() {
     const detalle = crear('details', { open: zona === zonas[0] }, crear('summary', { textContent: SECCIONES[zona.id] || 'Pie de página' }));
     let grupo = null;
     for (const el of elementos) {
-      const nuevoGrupo = el.closest('li, dl > div, .fundadora, figure');
+      const nuevoGrupo = el.closest('li, dl > div, .fundadora, figure, article');
       const campo = el.dataset.texto ? campoTexto(el) : campoFoto(el);
       if (nuevoGrupo !== grupo) campo.classList.add('bloque');
       grupo = nuevoGrupo;
