@@ -3,10 +3,10 @@
 Página web de la Fundación Maktub (Cali, Colombia). Es un sitio estático, sin instalación ni compilación.
 
 - `index.html`: contenido
-- `css/tokens.css`: colores, letras y espacios. Cambiar aquí un color lo cambia en todo el sitio.
+- `css/tokens.css`: colores, letras y espacios. La paleta son tonos de tierra tomados de fotos de Kakuma. Cambiar aquí un color lo cambia en todo el sitio, menos en las ilustraciones.
 - `css/estilos.css`: diseño de cada sección
 - `js/sitio.js`: menú del celular y botón para copiar el correo
-- `assets/`: ilustraciones originales y letras (licencia SIL OFL)
+- `assets/`: ilustraciones originales, franja de cuentas y letras (licencia SIL OFL)
 
 Para verla en el computador: `python3 -m http.server` y abrir `http://localhost:8000`.
 
