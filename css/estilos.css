@@ -67,6 +67,7 @@ a { color: var(--accion); text-underline-offset: 0.2em; }
 .pendiente { padding: 1.25rem 1.5rem; border: 2px dashed var(--ocre-500); border-radius: 1rem; background: var(--arena-100); }
 .pendiente strong { display: block; }
 .pendiente.foto { display: grid; place-content: center; min-height: 20rem; text-align: center; }
+.retrato { width: 100%; height: auto; max-height: 36rem; object-fit: cover; border-radius: var(--bloque-radio); }
 
 /* Valores */
 .valores { background: var(--arena-200); }
@@ -107,6 +108,7 @@ a { color: var(--accion); text-underline-offset: 0.2em; }
 .etapas { display: grid; grid-template-columns: 2fr 2fr 5fr 2fr 1.4fr; gap: 0.5rem; }
 .etapas li { display: grid; align-content: start; gap: 0.25rem; padding-right: 0.5rem; line-height: 1.4; }
 .etapas li::before { content: ""; height: 0.875rem; margin-bottom: 0.75rem; border-radius: 999px; background: var(--accion); }
+.etapas b { font-weight: 400; }
 .etapas span { font-size: var(--t-s); }
 
 /* Ayudar */

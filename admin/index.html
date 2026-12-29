@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Panel de Fundación Maktub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/estilos.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main class="entrar" id="entrar">
+  <div class="tarjeta">
+    <img src="../assets/favicon.svg" width="56" height="56" alt="">
+    <h1>Acceso del equipo</h1>
+    <p id="estado">Cargando…</p>
+    <form id="formulario" hidden>
+      <label for="usuario">Correo</label>
+      <input id="usuario" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button class="boton" type="submit">Entrar</button>
+      <button class="enlace" id="olvide" type="button">Olvidé mi contraseña</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <a href="../">Volver a la página</a>
+  </div>
+</main>
+
+<div class="panel" id="panel" hidden>
+  <header class="barra">
+    <strong>Panel de la página</strong>
+    <button class="enlace" id="salir" type="button">Salir</button>
+  </header>
+  <div class="pestanas" role="group" aria-label="Qué ver">
+    <button type="button" data-ver="editar" aria-pressed="true">Editar</button>
+    <button type="button" data-ver="previa" aria-pressed="false">Vista previa</button>
+  </div>
+  <main class="editor">
+    <h1>Textos y fotos</h1>
+    <p>Los cambios se ven en la vista previa mientras escribes. El público los ve cuando los publicas.</p>
+    <div id="campos"></div>
+  </main>
+  <iframe class="previa" id="previa" title="Vista previa de la página"></iframe>
+  <footer class="guardar">
+    <p id="aviso" role="status">Sin cambios por publicar.</p>
+    <button class="boton" id="publicar" type="button" disabled>Publicar cambios</button>
+  </footer>
+</div>
+
+<script src="../js/firebase-config.js"></script>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
