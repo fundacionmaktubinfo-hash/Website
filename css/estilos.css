@@ -94,6 +94,13 @@ a { color: var(--accion); text-underline-offset: 0.2em; }
 .proyecto > img { width: 100%; height: clamp(17rem, 40vw, 36rem); object-fit: cover; object-position: 70% 100%; }
 .proyecto .contenido { display: grid; gap: var(--e-4); }
 .cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3) clamp(2rem, 6vw, 6rem); align-items: end; }
+/* Cada foto crece según su proporción, así todas quedan de la misma altura */
+.fotos { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.fotos img { height: auto; border-radius: 1rem; }
+.fotos img:nth-child(1) { flex: 1.778 1 0; }
+.fotos img:nth-child(2) { flex: 0.704 1 0; }
+.fotos img:nth-child(3) { flex: 1.286 1 0; }
+.fotos figcaption { flex: 1 0 100%; font-size: var(--t-s); }
 .metas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); padding-block: var(--e-3); border-block: 1px solid var(--linea); }
 .metas div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .metas dd { font: 400 clamp(2.75rem, 2rem + 3vw, 4.5rem)/1.05 var(--letra-titulo); }
@@ -142,6 +149,7 @@ a { color: var(--accion); text-underline-offset: 0.2em; }
   .etapas li { padding: 0; }
   .etapas li::before { width: var(--largo); margin-bottom: 0.375rem; }
   .pendiente.foto { min-height: 14rem; }
+  .fotos img:nth-child(1) { flex: 1 0 100%; width: 100%; }
 }
 @media (max-width: 34rem) {
   body { font-size: 1.0625rem; }
