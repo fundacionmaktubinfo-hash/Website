@@ -12,7 +12,8 @@ Página web de la Fundación Maktub (Cali, Colombia). Es un sitio estático, sin
 - `cuenta/`: entrar, crear contraseña y perfil
 - `admin/`: panel para editar la página y manejar cuentas
 - `servidor/`: API, base de datos y permisos (Cloudflare Workers y D1)
-- `assets/`: ilustraciones originales, franja de cuentas y letras (licencia SIL OFL)
+- `assets/`: imágenes creadas para la fundación (`abrazo-*.webp`, `sala.webp`), imagen para compartir en redes (`compartir.jpg`), franja de cuentas y letras (licencia SIL OFL). Las dos imágenes son escenas en 3D, no fotos: las personas no existen. Las figuras se hicieron con datos de MakeHuman (resultados bajo CC0).
+- `sitemap.xml` y `robots.txt`: ayudan a Google a encontrar las páginas
 
 Para verla en el computador: `python3 -m http.server` y abrir `http://localhost:8000`.
 
@@ -49,6 +50,8 @@ Para probar en el computador: `npm run base-local` y `npm run dev`.
 - [ ] Canales oficiales de donación
 - [ ] Teléfono, dirección pública y redes sociales, si se quieren mostrar
 - [ ] Política de tratamiento de datos personales
-- [ ] Quitar la barra de borrador (`.borrador`) y la etiqueta `robots` de `index.html`
+- [ ] Quitar la barra de borrador (`.borrador`) de `index.html` y la etiqueta `robots` de `index.html` y `galeria/index.html`. Mientras esté, Google no muestra el sitio.
+- [ ] Con el dominio definitivo, cambiar la dirección en las etiquetas `canonical` y `og:` de `index.html` y `galeria/index.html`, en los datos JSON-LD, en `sitemap.xml` y en `robots.txt`. Luego registrar el sitio en Google Search Console.
+- [ ] Revisión de la misión y la visión por parte de Maria Camila
 
 No subir a este repositorio documentos con datos personales, como el acta de constitución.
