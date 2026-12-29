@@ -42,36 +42,15 @@ window.MaktubContenido = (() => {
     for (const el of doc.querySelectorAll('[data-texto]')) ponerTexto(el, textos[el.dataset.texto]);
   };
 
-  const config = window.MAKTUB_FIREBASE || {};
-  const servidor = config.emulador ? `http://${config.emulador}` : 'https://firestore.googleapis.com';
-  const direccion = (ruta) =>
-    `${servidor}/v1/projects/${config.projectId}/databases/(default)/documents/${ruta}?key=${config.apiKey}`;
-
-  const simple = (v) => {
-    if (v.mapValue) return Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, simple(x)]));
-    if (v.integerValue) return Number(v.integerValue);
-    return v.stringValue ?? v.doubleValue ?? null;
-  };
-
   const leerContenido = async () => {
-    const r = await fetch(direccion('contenido/sitio'), { cache: 'no-store' });
-    if (r.status === 404) return { textos: {}, fotos: {} };
+    const r = await fetch('api/contenido');
     if (!r.ok) throw new Error(`Contenido: ${r.status}`);
-    const datos = simple({ mapValue: await r.json() });
-    return { textos: datos.textos || {}, fotos: datos.fotos || {} };
+    return r.json();
   };
-
-  // Cada foto guardada tiene un id que nunca cambia, por eso se puede dejar en caché.
   const leerFoto = async (id) => {
-    const url = direccion(`fotos/${id}`);
-    const cache = await window.caches?.open('maktub-fotos').catch(() => null);
-    let r = await cache?.match(url);
-    if (!r) {
-      r = await fetch(url);
-      if (!r.ok) throw new Error(`Foto: ${r.status}`);
-      await cache?.put(url, r.clone()).catch(() => {});
-    }
-    return simple({ mapValue: await r.json() }).datos;
+    const r = await fetch(`api/fotos/${id}`);
+    if (!r.ok) throw new Error(`Foto: ${r.status}`);
+    return r.text();
   };
 
   const ponerFotos = (doc, fotos) => Promise.allSettled(
@@ -79,7 +58,7 @@ window.MaktubContenido = (() => {
   );
 
   // El panel muestra esta misma página con ?panel y se encarga él de llenarla.
-  if (config.projectId && !new URLSearchParams(location.search).has('panel')) {
+  if (!new URLSearchParams(location.search).has('panel')) {
     const guardado = 'maktub-textos';
     try { ponerTextos(document, JSON.parse(localStorage.getItem(guardado)) || {}); } catch { /* sin copia local */ }
     leerContenido().then(({ textos, fotos }) => {

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Tu cuenta en Fundación Maktub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/estilos.css">
+<link rel="stylesheet" href="../admin/panel.css">
+</head>
+<body>
+<main class="entrar">
+  <div class="tarjeta">
+    <img src="../assets/favicon.svg" width="56" height="56" alt="">
+    <h1 id="titulo">Entrar</h1>
+    <p id="estado" role="status">Cargando…</p>
+
+    <form id="entrar" hidden>
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button class="boton" type="submit">Entrar</button>
+      <p class="ayuda">¿Olvidaste tu contraseña? Pide un enlace nuevo a <a href="mailto:fundacionmaktubinfo@gmail.com?subject=Enlace%20para%20cambiar%20mi%20contrase%C3%B1a">fundacionmaktubinfo@gmail.com</a>.</p>
+      <button class="enlace" id="ir-registro" type="button" hidden>Crear una cuenta de donador</button>
+    </form>
+
+    <form id="registro" hidden>
+      <label for="r-nombre">Nombre</label>
+      <input id="r-nombre" autocomplete="name" maxlength="100" required>
+      <label for="r-correo">Correo</label>
+      <input id="r-correo" type="email" autocomplete="username" required>
+      <label for="r-clave">Contraseña</label>
+      <input id="r-clave" type="password" autocomplete="new-password" minlength="10" aria-describedby="r-ayuda" required>
+      <p class="ayuda" id="r-ayuda">Mínimo 10 caracteres.</p>
+      <label class="permiso"><input id="r-acepta" type="checkbox" required>Autorizo a la Fundación Maktub a usar mi nombre y mi correo para manejar mi cuenta.</label>
+      <button class="boton" type="submit">Crear mi cuenta</button>
+      <button class="enlace" id="ir-entrar" type="button">Ya tengo una cuenta</button>
+    </form>
+
+    <form id="nueva" hidden>
+      <input id="n-correo" type="email" autocomplete="username" hidden>
+      <label for="n-clave">Contraseña nueva</label>
+      <input id="n-clave" type="password" autocomplete="new-password" minlength="10" aria-describedby="n-ayuda" required>
+      <p class="ayuda" id="n-ayuda">Mínimo 10 caracteres.</p>
+      <label for="n-otra">Escríbela otra vez</label>
+      <input id="n-otra" type="password" autocomplete="new-password" required>
+      <button class="boton" type="submit">Guardar y entrar</button>
+    </form>
+
+    <div class="perfil" id="perfil" hidden>
+      <a class="boton" id="ir-panel" href="../admin/" hidden>Abrir el panel</a>
+      <form id="datos">
+        <label for="p-nombre">Nombre</label>
+        <input id="p-nombre" autocomplete="name" maxlength="100" required>
+        <p class="ayuda" id="p-correo"></p>
+        <button class="boton" type="submit">Guardar mi nombre</button>
+      </form>
+      <button class="enlace" id="salir" type="button">Salir</button>
+      <button class="enlace" id="borrar" type="button" hidden>Borrar mi cuenta</button>
+      <div id="confirmar" hidden>
+        <p>Se borran tu nombre, tu correo y tu contraseña. No se puede deshacer.</p>
+        <button class="enlace" id="borrar-si" type="button">Sí, borrar mi cuenta</button>
+      </div>
+    </div>
+
+    <p id="error" role="alert"></p>
+    <a href="../">Volver a la página</a>
+  </div>
+</main>
+<script type="module" src="cuenta.js"></script>
+</body>
+</html>
